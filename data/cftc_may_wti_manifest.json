@@ -1,0 +1,18 @@
+{
+  "availability": "Report publication vintage only. Original mark receipt times and revision history are not reported here.",
+  "barrels_per_contract": 1000,
+  "contract": "NYMEX Light Sweet Crude Oil (CL), May and June 2020",
+  "contract_spec_url": "https://www.cmegroup.com/markets/energy/wti-crude-oil-futures.contractSpecs.html",
+  "dataset_id": "cftc-staff-report-may-wti-2020-three-marks",
+  "file_sha256": "e77f42a7be2afa013aab00331e6e98709b5ec72c67e0bef08bed76eb8227d971",
+  "may_last_trade_date": "2020-04-21",
+  "observation_scope": "Three dates of CFTC-reported May WTI outright and native May-minus-June spread close or settlement marks.",
+  "publication_date": "2020-11-23",
+  "publisher": "Commodity Futures Trading Commission staff",
+  "source_locations": [
+    "Overview of April 20 Events (spread and expiry)",
+    "Supply and demand discussion (April 17 close)",
+    "Discussion accompanying Figure 17 (April 20 settlement)"
+  ],
+  "source_url": "https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download"
+}

@@ -1,0 +1,20 @@
+# Data and contract specifications
+
+| Source | Observations and use | Provenance and constraints |
+| --- | --- | --- |
+| U.S. EIA RWTC | Daily Cushing WTI spot, USD/barrel. 2019–2022 observation-date analysis. | Source table contains holiday blanks. Dates are published observation dates, not historical availability dates. Current-vintage extract. [Table](https://www.eia.gov/dnav/pet/hist/RWTCd.htm) |
+| U.S. EIA RBRTE | Daily Europe Brent FOB spot, USD/barrel. 2019–2022 observation-date analysis. | Exact-date inner join. No carry-forward and no trade replay. [Table](https://www.eia.gov/dnav/pet/hist/RBRTED.htm) |
+| U.S. EIA weekly inventory | Archived publication dates and report-vintage stocks for 2021–2022. | Normal and holiday release times differ. An inventory surprise analysis requires timestamped expectations. [Release schedule](https://www.eia.gov/petroleum/supply/weekly/schedule.php) |
+| NYMEX CL | Dated futures, USD per barrel, 1,000 barrels, USD 0.01 outright tick, physical Cushing delivery. | Contract timing must be supplied using a dated metadata registry and exchange business calendar. No physical delivery workflows or exchange feed included. [Rulebook chapter 200](https://www.cmegroup.com/content/dam/cmegroup/rulebook/NYMEX/2/200.pdf) |
+| ICE Brent | Dated futures, 1,000 barrels and USD 0.01 tick, EFP delivery with a cash-settlement option. | Product rules specify cessation in the second month before delivery plus holiday exceptions. Exact venue metadata is needed for replay. [ICE specification](https://www.ice.com/api/productguide/spec/219/pdf) |
+| Synthetic WTI/Brent | Six labeled synthetic dated contracts, 1,000-unit multiplier, 0.01 price tick. | Fictional cash-flow stress model. Actual exchange schedules, collateral rules, delivery and historical fills are outside synthetic evidence. Fixed PRNG seed and reference config. |
+
+EIA's reuse statement permits reuse of its published data with attribution, subject to any separately identified third-party restrictions. The supplied spot tables identify EIA and are sourced as published. The frozen CSV preserves source line numbers and exact decimal values. Revision vintage and observation time are unavailable. No point-in-time inference or trading evidence is drawn from this spot sample. [EIA reuse guidance](https://www.eia.gov/about/copyrights_reuse.php)
+
+On April 20, 2020 the CFTC interim report records settlement of the May 2020 NYMEX WTI futures at minus USD 37.63 per barrel. That instrument and price are distinct from the EIA physical spot observation on that date. The report describes a specific expiry and documents market conditions without conclusively identifying all drivers. [CFTC interim report](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download)
+
+## Private feed protocol
+
+Contract rows contain `symbol,benchmark,delivery_month,last_trade_at,multiplier,settlement_mode`. Quote rows contain `symbol,event_at,available_at,settlement_ticks`, signed monetary price ticks at one cent per barrel. Dates and times require explicit UTC. Numeric values are normalized by the importer rather than guessed from the instrument root. Reference provenance records provider, source, license reference, vintage, acquisition time and hashes for both files. The curve workflow excludes future-visible marks, halted contracts and stale prices. A cross-benchmark curve can be aligned only after a calendar and timing review with actual vendor data.
+
+The inventory event study uses original weekly petroleum report archive vintages. Each normalized row preserves the stocks from the latest week ending and the previous week as available in that report. The archived release date is distinct from the observation week. The date is known in New York time. Original receipt time is unavailable, so the conservative availability bound is midnight immediately after release, converted to UTC. The normalized input and manifest identify each Table 4 source and checksum. See the [inventory event protocol](INVENTORY_EVENT_PROTOCOL.md).

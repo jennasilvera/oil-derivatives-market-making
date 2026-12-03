@@ -1,0 +1,21 @@
+name: Research validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  establish-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: oilmm reference --config configs/reference.json --spot data/eia_spot_2019_2022.csv --spot-manifest data/eia_spot_manifest.json --out .runs/ci
+      - run: oilmm verify .runs/ci
+      - run: oilmm settlement-check --marks data/cftc_may_wti_2020.csv --provenance data/cftc_may_wti_manifest.json --out .runs/ci-settlements.json
+      - run: oilmm inventory-events --releases data/eia_inventory_releases_2021_2022.csv --release-manifest data/eia_inventory_releases_2021_2022.json --spot data/eia_spot_2019_2022.csv --spot-manifest data/eia_spot_manifest.json --out .runs/ci-inventory-events.json
+      - run: oilmm roll-study --config configs/roll_study.json --out .runs/ci-roll-study.json
+      - run: oilmm spread-risk --config configs/spot_spread.json --spot data/eia_spot_2019_2022.csv --spot-manifest data/eia_spot_manifest.json --out .runs/ci-spread-risk.json

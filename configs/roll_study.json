@@ -1,0 +1,12 @@
+{
+  "seed": 20261202,
+  "paths": 192,
+  "sessions": 48,
+  "early_calendar_days": 12,
+  "late_calendar_days": 3,
+  "initial_equity_cents": 16000000,
+  "strained_equity_cents": 1200000,
+  "margin_cents_per_lot": 750000,
+  "fee_cents_per_lot": 250,
+  "bootstrap_draws": 2000
+}

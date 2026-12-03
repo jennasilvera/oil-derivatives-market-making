@@ -1,0 +1,110 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.82in,headheight=15pt]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\usepackage[expansion=false]{microtype}
+\definecolor{navy}{HTML}{153852}
+\definecolor{muted}{HTML}{4C6171}
+\definecolor{pale}{HTML}{ECF3F7}
+\hypersetup{colorlinks=true,urlcolor=navy,pdftitle={Crude oil curves, benchmark spreads and synthetic execution}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\textcolor{muted}{COMMODITY DERIVATIVES RESEARCH}}
+\fancyhead[R]{\sffamily\footnotesize\textcolor{muted}{PRIVATE REVIEW}}
+\fancyfoot[L]{\sffamily\footnotesize\textcolor{muted}{OILMM 0.1.0 | EIA + SYNTHETIC STUDIES}}
+\fancyfoot[R]{\sffamily\footnotesize\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.6em}
+\newcommand{\heading}[1]{{\sffamily\Large\bfseries\color{navy}#1}\par}
+\newcommand{\captiontext}[1]{{\small\color{muted}#1}\par}
+\input{generated/oil_results.tex}
+\begin{document}
+\vspace*{.44in}
+{\sffamily\small\bfseries\color{navy} CRUDE OIL DERIVATIVES \quad | \quad PRIVATE RESEARCH DRAFT\par}
+\vspace{.22in}
+{\sffamily\bfseries\fontsize{30}{35}\selectfont\color{navy} Crude oil curves, benchmark\\spreads and synthetic execution\par}
+\vspace{.20in}
+{\large\color{muted} Observed spot dislocations and auditable futures P\&L\par}
+\vspace{.30in}
+\heading{Abstract}
+We study \SpotCount\ common dates of EIA WTI and Brent spot observations across 2019--2022 and independently simulate dated futures under four controlled regimes. The EIA spot differential reached \AprilSpread\ USD per barrel on April 20, 2020, when the WTI spot observation was \AprilWTI\ USD and Brent spot was \AprilBrent\ USD. The controlled futures study tested whether curve-factor-aware quoting reduced baseline 95\% expected shortfall. The paired estimate was a reduction of \TailImprovement\ USD per path, with a 95\% bootstrap interval of [\TailLower, \TailUpper]. The same policy reduced average P\&L by \MeanPenalty\ USD versus the symmetric policy. The risk and cost trade-off depends on the stipulated execution and clearing rules. Empirical fills and historical futures strategy returns remain outside the evidence.
+
+\vspace{.12in}
+\noindent\colorbox{pale}{\begin{minipage}{.95\textwidth}
+\vspace{.6em}
+{\sffamily\bfseries\color{navy} Recorded evidence}\par
+\small
+\begin{tabular}{@{}p{.24\textwidth}p{.67\textwidth}@{}}
+Class A & EIA spot benchmarks and chronological dollar-change volatility comparisons.\\
+Class D & \SimCount\ synthetic policy paths, six dated series, paired strategy and stress outcomes.\\
+Class E & Signed-price option and roll invariants, exact-cent clearing, \TraceCount\ independent trace replays and \DeterministicCount\ matching output hashes.
+\end{tabular}
+\vspace{.6em}
+\end{minipage}}
+\vspace{.25in}
+
+\heading{Economic motivation}
+Storage, finance, convenience yield and transportation affect cash–futures relationships, with delivery constraints and regional basis especially important near expiration. A dealer holding both benchmarks and several delivery months has curve and location exposures. A paired risk study can isolate policy behavior under stipulated shocks while retaining accounting at the contract level.
+
+\clearpage
+\heading{1. Observed cash benchmarks}
+The EIA daily tables provide current-vintage Cushing WTI and European Brent FOB spot observations. The design joins exact dates, preserves negative prices, and leaves holiday gaps unfilled. A negative spot observation can coexist with a different futures settlement because the instruments and observation methods differ. Separately, CFTC staff reported a May 2020 NYMEX WTI futures settlement of minus 37.63 USD per barrel for April 20. The cash spread supports descriptive comparison and does not establish a tradable position, announcement effect, or mechanism. \href{https://www.eia.gov/dnav/pet/hist/RWTCd.htm}{EIA WTI} \quad \href{https://www.eia.gov/dnav/pet/hist/RBRTED.htm}{EIA Brent} \quad \href{https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download}{CFTC interim report}.
+
+\begin{center}\includegraphics[width=\textwidth]{generated/oil_spot.pdf}\end{center}
+\captiontext{Figure 1. EIA observation-date spot benchmarks and their cash differential. The vertical mark is April 20, 2020. Both price and spread panels are in USD per barrel.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule Year & Common dates & Median spread & 5th pct. & 95th pct. & Change corr.\\
+\midrule
+\SpotRows
+\bottomrule
+\end{tabular}
+\end{center}
+\captiontext{Table 1. Brent minus WTI, USD per barrel, with within-year correlation of changes between consecutive matched observations. Yearly estimates are descriptive and use different regimes and sample sizes.}
+
+\clearpage
+\heading{2. Curve, volatility and accounting methods}
+Dated settlements and expiry metadata determine eligibility as of the research clock. A calendar spread aligns two same-benchmark delivery months with the same observation date. The roll representation marks the outgoing contract through the switch, then reflects the incoming contract from the next observation. A signed-price additive adjustment supports analysis. Ratio adjustments refuse nonpositive prices. Under idealized positive-price storage and funding assumptions, convenience yield can be inferred from carry. Storage capacity and delivery frictions limit that interpretation. \href{https://www.cmegroup.com/content/dam/cmegroup/rulebook/NYMEX/2/200.pdf}{NYMEX rulebook} \quad \href{https://www.ice.com/api/productguide/spec/219/pdf}{ICE Brent specification}.
+
+\textbf{Curve factors.} Three principal components trained on independent synthetic paths reconstructed held-out dollar-per-barrel changes with RMSE of \PCAPrices. The causal one-step autoregressive factor forecast yielded RMSE of \FactorForecast, and price persistence yielded \Persistence. Both used the same held-out paths. The forecast gap is descriptive.
+
+\textbf{Spot variance.} Fixed 2019 training defines the historical mean and Gaussian GARCH scale. Rolling, persistence and EWMA predictions update on prior changes. Evaluate next-observation squared dollar changes in 2020--2022. Market holidays vary the interval. QLIKE is sensitive to near-zero variance forecasts and the common 0.000001 floor. No point-in-time delivery clocks were available from these current-vintage public spot tables.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule Forecast & WTI QLIKE & Brent QLIKE\\
+\midrule
+\ForecastRows
+\bottomrule
+\end{tabular}
+\end{center}
+\captiontext{Table 2. Holdout forecast scores. Lower QLIKE is better within each benchmark. Persistence occasionally produces extremely small forecasts.}
+
+\textbf{Cash and valuation.} Daily clearing recognizes variation margin $qsm-B$, with signed lots $q$, settlement ticks $s$, multiplier $m$ and the pre-clearing signed basis $B$. Fees debit cash separately. The ledger resets the basis at each clearing so subsequent equity includes only unsettled revaluation. Bachelier supports negative underlying prices in futures options. Black-76 uses the positive-price lognormal domain. The program checks put--call parity, Greeks and volatility inversion.
+
+\clearpage
+\heading{3. Synthetic execution and limit behavior}
+Paired paths use common market shocks and order uniforms. Each policy references prior marks, inventory and its rule-specific risk estimates. Event-sensitive widening uses the predetermined synthetic calendar. Conditional fills respond to the simulated price and liquidity. The simulated risk gate uses position limits and a stipulated collateral estimate. An independently replayed trace confirms the resulting signed positions and clearing cash.
+
+\begin{center}\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Policy & Mean P\&L & 95\% ES loss & Mean drawdown & Mean inventory\\
+\midrule
+\BaseRows
+\bottomrule
+\end{tabular}
+\end{center}
+\captiontext{Table 3. Baseline synthetic outcome per path. The first three numeric quantities are in USD, and inventory is in contracts. Expected shortfall is based on the lowest terminal P\&L paths.}
+
+\begin{center}\includegraphics[width=\textwidth]{generated/oil_stress.pdf}\end{center}
+\captiontext{Figure 2. Mean terminal P\&L and expected-shortfall comparison for two policies under common stress scenarios. The stress paths and costs are entirely synthetic.}
+
+\heading{Limits and reproduction}
+The factor policy met the prespecified baseline tail-risk target and had lower average net P\&L. Stress behavior is sensitive to transaction cost, indicative execution access, correlation and marking. A negative front-month synthetic mark was carried through roll, risk and clearing checks. Historical order-book validation, exchange calendar and expiry verification, official margin and proprietary forward curves need authorized inputs. The reference build captures raw path results, spot inputs, traces, benchmark metadata and hashes. A second run matched \DeterministicCount\ artifacts. See \href{https://doi.org/10.1111/j.1540-6261.1997.tb02721.x}{Schwartz (1997)} and \href{https://doi.org/10.1287/mnsc.46.7.893.12034}{Schwartz and Smith (2000)} for commodity curve modeling context.
+
+\end{document}

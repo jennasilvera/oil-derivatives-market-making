@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this software and the exact experiment manifest when referencing results."
+title: "Oil Derivatives Market Making"
+type: software
+version: 0.5.1
+license: Apache-2.0
+authors:
+  - name: "Oil Derivatives Market Making Project"

@@ -1,0 +1,17 @@
+{
+  "availability_policy": "Conservative upper bound is midnight New York immediately following the release date.",
+  "dataset": "Weekly Petroleum Status Report, Table 4, Commercial (Excluding SPR)",
+  "evidence": "A",
+  "file_sha256": "56c9726a432d30aab19b69af1ac65d8e8493da3bea810cb29baee5bdc8acb9df",
+  "first_release": "2021-01-06",
+  "index_sha256": "d95faaa2274cf5bcbd199b7ea951f8a3f1361290f8bae8e68bec2387d5abe0d9",
+  "last_release": "2022-12-29",
+  "outage_notice": "https://www.eia.gov/pressroom/releases/press506.php",
+  "provider": "U.S. Energy Information Administration",
+  "published_time_precision": "America/New_York calendar date; intraday receipt unknown",
+  "records": 104,
+  "retrieved_on_eastern": "2026-12-02",
+  "rights_reference": "https://www.eia.gov/about/copyrights_reuse.php",
+  "source": "https://www.eia.gov/petroleum/supply/weekly/archive/",
+  "stock_units": "thousand barrels; calculated changes use both levels as printed in the same archived table"
+}

@@ -1,0 +1,4 @@
+trade_date,may_wti_cents_per_bbl,may_basis,may_june_spread_cents_per_bbl,spread_basis
+2020-04-17,1827,close,-676,close
+2020-04-20,-3763,settlement,-5806,settlement
+2020-04-21,1001,expiry_settlement,-156,settlement

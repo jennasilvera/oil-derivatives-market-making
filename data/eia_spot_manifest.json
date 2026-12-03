@@ -1,0 +1,19 @@
+{
+  "acquired_on": "2026-12-02 America/New_York",
+  "capture_sha256": "728cfd06b4bc7fb967fc8b86846d2e02d3da5465f80f778e93f55f94342335d9",
+  "dataset_ids": {
+    "Brent": "RBRTE",
+    "WTI": "RWTC"
+  },
+  "evidence": "A",
+  "file_sha256": "0a496b330d48a616e154c6458ce6ce6c79aec347e314c4923f54cb3e154bd56b",
+  "provider": "U.S. Energy Information Administration",
+  "records": 2021,
+  "rights_reference": "https://www.eia.gov/about/copyrights_reuse.php",
+  "sources": {
+    "Brent": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+    "WTI": "https://www.eia.gov/dnav/pet/hist/RWTCd.htm"
+  },
+  "time_semantics": "observation dates from current-vintage tables",
+  "transformation": "weekly display cells mapped to Monday\u2013Friday; blanks omitted; decimals copied"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crude Oil Research Explorer</title><style>
+:root{font-family:system-ui,sans-serif;background:#edf2f5;color:#172d40}*{box-sizing:border-box}body{margin:0}
+header{background:#152f44;color:#fff;padding:28px 0}.wrap{width:min(1050px,calc(100% - 34px));margin:auto}
+h1{margin:.1em 0 .3em;font-size:clamp(1.9rem,5vw,2.8rem)}h2{font-size:1.2rem;margin:0 0 12px}
+header p{color:#d6e3ec}main{padding:20px 0 36px}.panel{background:white;border:1px solid #cfdce6;border-radius:8px;padding:18px;margin-bottom:14px}
+.fields,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fields{margin-bottom:12px}label{font-weight:650;display:grid;gap:6px}
+select{padding:8px;min-height:42px;background:#f4f8fa;border-radius:4px;border:1px solid #9aafbf;font:inherit;color:inherit}select:focus-visible{outline:3px solid #1a6da5;outline-offset:2px}
+.stats div{border-left:3px solid #32736c;background:#edf5f4;padding:12px}.stats b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}.table{overflow:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{font-size:.9rem;text-align:right;padding:8px;border-bottom:1px solid #dbe5eb;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+tr.selected{background:#e9f2f8;font-weight:650}.small{font-size:.86rem;color:#4b6477;line-height:1.5}img{display:block;width:100%;height:auto}
+@media(max-width:620px){.fields,.stats{grid-template-columns:1fr}.panel{padding:13px}}
+</style></head><body>
+<header><div class="wrap"><h1>Crude oil research explorer</h1><p>EIA spot observations and controlled futures simulations</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>Futures execution comparison</h2><p class="small">Class D synthetic paths. Results in USD per simulated path.</p>
+<div class="fields"><label>Regime<select id="regime"></select></label><label>Policy<select id="policy"></select></label></div>
+<div class="stats" aria-live="polite" id="stats"></div>
+<div class="table"><table><thead><tr><th>Policy</th><th>Mean P&amp;L</th><th>95% ES loss</th><th>Max drawdown</th><th>Mean inventory</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="small" id="tail"></p></section>
+<section class="panel"><h2>EIA spot benchmarks</h2><p class="small" id="sample"></p>
+<img src="__IMAGE__" alt="WTI and Brent spot prices, with their spread and a marker for April 20, 2020.">
+<div class="table"><table><thead><tr><th>Year</th><th>Dates</th><th>Median spread</th><th>5th percentile</th><th>95th percentile</th><th>Change correlation</th></tr></thead><tbody id="spot"></tbody></table></div>
+<p class="small">Spot observations are in USD per barrel. Current-vintage disclosures do not identify historical release availability.</p></section>
+</main><script id="data" type="application/json">__DATA__</script><script>
+"use strict";
+const d=JSON.parse(document.getElementById("data").textContent);
+const id=name=>document.getElementById(name);
+const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const fmt=new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
+function replaceContents(node, ...children) {
+  node.textContent = "";
+  node.append(...children);
+}
+function row(values,on=false){const tr=document.createElement("tr"); if(on)tr.className="selected";
+for(const [i,v] of values.entries()){const td=document.createElement(i?"td":"th");td.textContent=v;if(!i)td.scope="row";tr.append(td)}return tr}
+function initialize(name,labels,selected){replaceContents(id(name), ...Object.entries(labels).map(([key,text])=>new Option(text,key,false,key===selected)));id(name).addEventListener("change",render)}
+function render(){
+ const regime=id("regime").value, policy=id("policy").value, cells=d.synthetic.cells.filter(c=>c.regime===regime);
+ const pick=cells.find(c=>c.policy===policy);
+ replaceContents(id("stats"), ...[["Mean net P&L",money.format(pick.mean_pnl_usd)],["Expected shortfall loss",money.format(pick.es95_loss_usd)],["Margin-triggered closeouts",fmt.format(pick.margin_closeouts)]].map(([text,v])=>{const box=document.createElement("div"),b=document.createElement("b");box.textContent=text;b.textContent=v;box.append(b);return box}));
+ replaceContents(id("results"), ...cells.map(c=>row([d.policies[c.policy],money.format(c.mean_pnl_usd),money.format(c.es95_loss_usd),money.format(c.mean_max_drawdown_usd),fmt.format(c.mean_inventory)],c.policy===policy)));
+ id("tail").textContent="Each policy uses "+pick.paths+" paired price paths in this regime. Minimum synthetic futures mark: "+money.format(pick.minimum_futures_usd_per_barrel)+" per barrel.";
+}
+initialize("regime",d.regimes,"baseline");initialize("policy",d.policies,"factor");
+id("sample").textContent=d.facts.provenance.matched+" common observation dates, 2019–2022. Source: U.S. Energy Information Administration.";
+replaceContents(id("spot"), ...d.facts.annual.map(r=>row([r.year,r.common_dates,fmt.format(r.median_spread),fmt.format(r.p05),fmt.format(r.p95),fmt.format(r.change_correlation)])));
+render();
+</script></body></html>

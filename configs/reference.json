@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "seed": 507632,
+  "paths": 192,
+  "sessions": 48,
+  "training_paths": 50,
+  "bootstrap": 2000,
+  "half_spread_ticks": 6,
+  "position_limit": 5,
+  "portfolio_limit": 16,
+  "fee_cents": 250,
+  "synthetic_margin_cents": 750000,
+  "capital_cents": 16000000
+}

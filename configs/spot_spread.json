@@ -1,0 +1,10 @@
+{
+  "training_through": "2019-12-31",
+  "rolling_window": 63,
+  "long_window": 126,
+  "block_length": 20,
+  "bootstrap_draws": 8000,
+  "seed": 20261204,
+  "stress_start": "2020-04-17",
+  "stress_end": "2020-04-22"
+}
