@@ -1,0 +1,16 @@
+# Historical WTI curve study
+
+EIA's discontinued [NYMEX historical closing price table](https://www.eia.gov/dnav/pet/pet_pri_fut_s1_d.htm) shows four forward ranks through April 5, 2024 and attributes these marks to NYMEX. [EIA definitions](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_fut_tbldef2.asp) identify the earliest delivery as Contract 1 and state when it rotates. Restrict the reconstruction panel to calendar days 1–14 so the four marks are unambiguously the next calendar delivery month and its three successors. Calendar days near expiry remain out of this study. Record the one-sided scope. Brent dated futures, exact archived receipt times, revision history, trade sizes and executable quotes are outside the EIA table.
+
+The script checks all three EIA outright and native near–next spread differences against the independently published CFTC May 2020 facts before fitting. It aligns all four ranks by observation date and uses integer cents per barrel through ingestion. For the descriptive covariance calculation, take differences only within the same observation month across gaps of at most four calendar days; this avoids treating rank rolls as price returns. The primary reconstruction runs on 2015–April 5, 2024, training through 2018. PCA fits the covariance of signed price levels on training rows. At each held-out date estimate two frozen PCA scores from the outside legs, then reconstruct the two withheld interior marks. Linear interpolation in delivery-month units uses the same two inputs. Report holdout RMSE, paired squared error intervals from circular blocks, annual slices, condition number and training-half subspace cosines. This is a contemporaneous reconstruction study. It does not validate direction or price forecasts, trading access, causal factors, or physical carry economics. No logs are taken.
+
+EIA permits reuse of its public-domain information products with citation. Its reuse notice separately identifies possible third-party-protected material. The four price files credit NYMEX. Use them for local research and confirm the applicable market-data permission before redistributing price rows or derived outputs. This repository contains only the analysis code and public source links. [EIA reuse policy](https://www.eia.gov/about/copyrights_reuse.php) · [CME settlement access](https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html) · [ICE historical files and delivery guide](https://www.ice.com/publicdocs/futures/ICE_Futures_Data_MFT_User_Guide.pdf)
+
+For a local reproduction, obtain the four cited EIA daily histories independently, using filenames `rank-1.html` through `rank-4.html` in an excluded data directory. The output records the hashes and last possible close date. The CFTC cash-ledger check remains a separate limited audit.
+
+```bash
+python tools/study_eia_ranked_futures.py --source-directory data/private/eia-ranks \
+  --out .runs/eia-wti-reconstruction.json
+```
+
+For a fuller futures study, obtain dated NYMEX CL and ICE Brent settlements with calendar and delivery metadata, and confirm historical and derived-publication permissions. Request exchange and receipt timestamps, depth and trades separately for execution validation. Exchange settlement marks do not determine a passive fill.

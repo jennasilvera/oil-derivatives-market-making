@@ -93,3 +93,9 @@ oilmm spread-risk --config configs/spot_spread.json --spot data/eia_spot_2019_20
 ~~~
 
 The [cash spread protocol](docs/SPOT_SPREAD_PROTOCOL.md) compares unhedged, one-for-one and past-only estimated ratios on date-matched EIA cash marks. The output preserves signed prices, separates full-sample and April-window sensitivity results, and includes a fixed-training AR(1) versus spread-persistence comparison. Receipt-time verification and execution are outside the scope of these cash series.
+
+## Historical curve candidate
+
+[Historical WTI curve protocol](docs/OBSERVED_CURVE_PROTOCOL.md) documents a local EIA-ranked futures analysis, an independent CFTC cross-check, and the rights limits on publishing derived results.
+
+See the [research series](publication/RESEARCH_SERIES.md) for the papers and archive paths, and the [resume evidence register](RESUME_EVIDENCE.md) for exact claims and reproduction commands.
